@@ -1,0 +1,1 @@
+export {default as UserManagementTab} from './user-management/UserManagementTab'
