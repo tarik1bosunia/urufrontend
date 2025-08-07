@@ -1,0 +1,750 @@
+{
+  "info": {
+    "_postman_id": "YOUR_POSTMAN_COLLECTION_ID",
+    "name": "Account URLs Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection of all URLs from the Django Account app."
+  },
+  "item": [
+    {
+      "name": "SuperAdmin and Student Views",
+      "item": [
+        {
+          "name": "SuperAdmin Only View",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/superadmin/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "superadmin",
+                ""
+              ]
+            },
+            "description": "SuperAdmin only view"
+          },
+          "response": []
+        },
+        {
+          "name": "Student Only View",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/studnet/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "studnet",
+                ""
+              ]
+            },
+            "description": "Student only view"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Management (Router)",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/users/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "users",
+                ""
+              ]
+            },
+            "description": "List all users"
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/users/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "users",
+                ""
+              ]
+            },
+            "description": "Create a new user"
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/users/:id/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "users",
+                ":id",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Retrieve a user by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User by ID",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"updated@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/users/:id/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "users",
+                ":id",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Update a user by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Partial Update User by ID",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"partial_update@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/users/:id/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "users",
+                ":id",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Partially update a user by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/users/:id/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "users",
+                ":id",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Delete a user by ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "User Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/auth/logout/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "logout",
+                ""
+              ]
+            },
+            "description": "User logout"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/auth/delete-account/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "delete-account",
+                ""
+              ]
+            },
+            "description": "Delete user account"
+          },
+          "response": []
+        },
+        {
+          "name": "Change Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"new_email\": \"new_email@example.com\",\n  \"password\": \"current_password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/auth/change-email/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "change-email",
+                ""
+              ]
+            },
+            "description": "Change user email"
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"old_password\": \"old_password\",\n  \"new_password\": \"new_password123\",\n  \"confirm_password\": \"new_password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/auth/change-password/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "change-password",
+                ""
+              ]
+            },
+            "description": "Change user password"
+          },
+          "response": []
+        },
+        {
+          "name": "User Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "profile",
+                ""
+              ]
+            },
+            "description": "Get user profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/auth/profile/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "profile",
+                ""
+              ]
+            },
+            "description": "Update user profile"
+          },
+          "response": []
+        },
+        {
+          "name": "User Verification Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/auth/verification-status/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "verification-status",
+                ""
+              ]
+            },
+            "description": "User email verification status"
+          },
+          "response": []
+        },
+        {
+          "name": "Resend Verification Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/auth/resend-verification-email/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "auth",
+                "resend-verification-email",
+                ""
+              ]
+            },
+            "description": "Resend email verification link"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public Endpoints",
+      "item": [
+        {
+          "name": "Check Email Existence",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/check-email/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "check-email",
+                ""
+              ]
+            },
+            "description": "Check if email exists"
+          },
+          "response": []
+        },
+        {
+          "name": "User Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"new_user@example.com\",\n  \"password\": \"password123\",\n  \"confirm_password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/registration/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "registration",
+                ""
+              ]
+            },
+            "description": "User registration"
+          },
+          "response": []
+        },
+        {
+          "name": "Activate User Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/activate/:uid/:token/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "activate",
+                ":uid",
+                ":token",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "uid",
+                  "value": "user_id"
+                },
+                {
+                  "key": "token",
+                  "value": "activation_token"
+                }
+              ]
+            },
+            "description": "Activate user email"
+          },
+          "response": []
+        },
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "login",
+                ""
+              ]
+            },
+            "description": "User login"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Email Change",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/account/verify-email-change/:token/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "verify-email-change",
+                ":token",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "email_change_token"
+                }
+              ]
+            },
+            "description": "Verify email change"
+          },
+          "response": []
+        },
+        {
+          "name": "Send Password Reset Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/send-password-reset-email/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "send-password-reset-email",
+                ""
+              ]
+            },
+            "description": "Send password reset email"
+          },
+          "response": []
+        },
+        {
+          "name": "Password Reset Confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"new_password\": \"new_password123\",\n  \"confirm_password\": \"new_password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/password-reset-confirm/:uid/:token/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "password-reset-confirm",
+                ":uid",
+                ":token",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "uid",
+                  "value": "user_id"
+                },
+                {
+                  "key": "token",
+                  "value": "reset_token"
+                }
+              ]
+            },
+            "description": "Confirm password reset"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Token Management",
+      "item": [
+        {
+          "name": "Verify Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"your_jwt_token\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/token/verify/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "token",
+                "verify",
+                ""
+              ]
+            },
+            "description": "Verify JWT token"
+          },
+          "response": []
+        },
+        {
+          "name": "Obtain Token Pair",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/token/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "token",
+                ""
+              ]
+            },
+            "description": "Obtain JWT token pair"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"your_refresh_token\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/account/token/refresh/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "account",
+                "token",
+                "refresh",
+                ""
+              ]
+            },
+            "description": "Refresh JWT token"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
