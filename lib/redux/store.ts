@@ -5,9 +5,8 @@ import authReducer from './features/authSlice';
 import { businessApi } from './services/businessApi';
 import { aimodelApi } from './features/ai/aiModelApi';
 import { productsApi } from './features/productsApi';
-import {userApi} from "./features/user/userApi"
 import {activityApi} from './features/activityApi'
-import {userApi as userSuperAdminApi} from "./features/superadmin/userApi"
+import {userApi as userSuperAdminApi} from "./features/superadmin/userApi";
 
 
 export const store = configureStore({
@@ -16,10 +15,9 @@ export const store = configureStore({
     [businessApi.reducerPath]: businessApi.reducer,
     [aimodelApi.reducerPath]: aimodelApi.reducer,
     [productsApi.reducerPath]: productsApi.reducer,
-    [userApi.reducerPath]: userApi.reducer,
     [userSuperAdminApi.reducerPath]: userSuperAdminApi.reducer,
     [activityApi.reducerPath]: activityApi.reducer,
-     chat: chatReducer, 
+     chat: chatReducer,
      auth: authReducer
   },
 // Adding the api middleware enables caching, invalidation, polling,
@@ -30,7 +28,6 @@ export const store = configureStore({
       businessApi.middleware,
       aimodelApi.middleware,
       productsApi.middleware,
-      userApi.middleware,
       userSuperAdminApi.middleware,
       activityApi.middleware,
     ),

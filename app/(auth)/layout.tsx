@@ -3,6 +3,8 @@ import { useAppSelector } from "@/lib/redux/hooks/reduxHooks";
 import { AUTHORISED_REDIRECT_URL } from "@/lib/utils/constants";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { RootState } from "@/lib/redux/store";
+
 
 export default function PublicLayout({
     children,
@@ -11,7 +13,7 @@ export default function PublicLayout({
 
 
 }>) {
-    const { isAuthLoaded, isAuthenticated } = useAppSelector((state) => state.auth)
+    const { isAuthLoaded, isAuthenticated } = useAppSelector((state: RootState) => state.auth)
     const router = useRouter()
 
     useEffect(() => {

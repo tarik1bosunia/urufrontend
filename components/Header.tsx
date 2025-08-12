@@ -2,13 +2,45 @@
 "use client"
 
 import React, { useState } from 'react';
-import { Search, Home, Users, MessageSquare, Bell, ChevronDown } from 'lucide-react';
+import { Search, Home, Users, MessageSquare, Bell, ChevronDown, User, Settings, LogOut } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { Badge } from './ui/badge';
+import useLogout from '@/lib/hooks/use-logout';
+import UserProfile from './UserProfile';
+import { useGetProfileQuery } from '@/lib/redux/features/user/userApi';
+import { useSelector } from 'react-redux';
+import { selectIsAuthenticated } from '@/lib/redux/features/authSlice';
+
+const RoleLabels: { [key: string]: string } = {
+  student: 'Student',
+  teacher: 'Teacher',
+  admin: 'Admin',
+};
 
 export const Header = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const { handleLogout, isLoading: isLoggingOut } = useLogout();
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const { data: user, isLoading, isError, error } = useGetProfileQuery(undefined, {
+    skip: !isAuthenticated,
+  });
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  if (isError) {
+    return (
+      <header className="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 border-b">
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+          <div>Error loading user</div>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 border-b">
@@ -53,13 +85,7 @@ export const Header = () => {
 
         {/* User Menu */}
         <div className="flex items-center space-x-3">
-          <Avatar className="w-8 h-8">
-            <AvatarImage src="https://images.unsplash.com/photo-1649972904349-6e44c42644a7?w=40&h=40&fit=crop&crop=face" alt="User" />
-            <AvatarFallback>JD</AvatarFallback>
-          </Avatar>
-          <Button variant="ghost" size="icon">
-            <ChevronDown className="w-5 h-5 text-gray-600" />
-          </Button>
+          <UserProfile />
         </div>
       </div>
     </header>
